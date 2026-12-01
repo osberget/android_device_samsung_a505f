@@ -1,0 +1,62 @@
+## DebugFS
+genfscon debugfs /mali/                                                                                        u:object_r:debugfs_mali:s0
+genfscon debugfs /mali/mem/                                                                                    u:object_r:debugfs_mali_mem:s0
+genfscon debugfs /ion                                                                                          u:object_r:debugfs_ion:s0
+genfscon debugfs /dma_buf                                                                                      u:object_r:debugfs_ion_dma:s0
+
+## Proc
+genfscon proc /simslot_count                                                                                   u:object_r:proc_simslot_count:s0
+genfscon proc /sys/vm/swappiness                                                                               u:object_r:proc_swappiness:s0
+
+## Sysfs
+# Class
+genfscon sysfs /class/video4linux                                                                              u:object_r:sysfs_v4l:s0
+
+# Devices
+genfscon sysfs /devices/platform/10000.mif_pdata/sim/ds_detect                                                 u:object_r:sysfs_sim_writable:s0
+genfscon sysfs /devices/platform/148e0000.dsim/backlight/panel/brightness                                      u:object_r:sysfs_backlight_writable:s0
+genfscon sysfs /devices/platform/148e0000.dsim/backlight/panel/max_brightness                                  u:object_r:sysfs_backlight_writable:s0
+genfscon sysfs /devices/platform/11500000.mali/dma_buf_gpu_mem                                                 u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/11500000.mali/power_policy						       u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/11500000.mali/total_gpu_mem                                                   u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/11500000.mali/kprcs                                                           u:object_r:sysfs_gpu:s0
+genfscon sysfs /devices/platform/148e0000.dsim/lcd/panel                                                       u:object_r:sysfs_lcd_writable:s0
+genfscon sysfs /devices/platform/13870000.i2c/i2c-4/4-0048/input/input4/enabled                                u:object_r:sysfs_touchscreen_writable:s0
+genfscon sysfs /devices/platform/13840000.i2c/i2c-1/1-0049/sm5713-fuelgauge/power_supply/sm5713-fuelgauge/type u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/13840000.i2c/i2c-1/1-0049/sm5713-charger/power_supply/sm5713-charger/type     u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/13840000.i2c/i2c-1/1-0049/sm5713-charger/power_supply/otg/type                u:object_r:sysfs_battery:s0
+genfscon sysfs /devices/platform/148b0000.decon_f/psr_info                                                     u:object_r:sysfs_decon:s0
+genfscon sysfs /devices/platform/148b0000.decon_f/vsync                                                        u:object_r:sysfs_decon_writable:s0
+genfscon sysfs /devices/platform/148c0000.decon_t/vsync                                                        u:object_r:sysfs_decon_writable:s0
+genfscon sysfs /devices/platform/14400000.fimc_is_sensor/video4linux                                           u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/14410000.fimc_is_sensor/video4linux 	                                       u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/14410700.fimc_is_sensor/video4linux                                           u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/14420000.fimc_is_sensor/video4linux                                           u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/14490000.fimc_is/video4linux                                                  u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/14630000.gdc/video4linux                                                      u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/12c30000.mfc0/video4linux                                                     u:object_r:sysfs_v4l:s0
+genfscon sysfs /devices/platform/11a10000.speedy/i2c-15/15-0000/s2mpu09-rtc/rtc/rtc0/hctosys                   u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/system/chip-id/revision                                                                u:object_r:sysfs_chipid:s0
+
+# Module
+genfscon sysfs /module/scsc_bt/parameters/bluetooth_address                                                    u:object_r:sysfs_bt_writable:s0
+
+# Kernel
+genfscon sysfs /kernel/mm/vmscan/mem_boost_mode                                                                u:object_r:sysfs_mem_boost_writable:s0
+genfscon sysfs /kernel/mm/vmscan/am_app_launch                                                                 u:object_r:sysfs_mem_boost_writable:s0
+
+# mDnie
+genfscon sysfs /devices/platform/panel/panel_drv/lcd/panel/mask_brightness				       u:object_r:sysfs_touchscreen_writable:s0
+
+# Tsp
+genfscon sysfs /devices/platform/panel/panel_drv/backlight/panel                                               u:object_r:sysfs_backlight_writable:s0
+genfscon sysfs /devices/platform/13870000.i2c/i2c-4/4-0048/input/input5/enabled                                u:object_r:sysfs_touchscreen_writable:s0
+
+genfscon sysfs /devices/platform/dc_vibrator/leds/vibrator/                                                    u:object_r:sysfs_leds_writable:s0
+
+genfscon sysfs /module/cpuidle/parameters/              u:object_r:sysfs_cpuidle_writable:s0
+
+# Sensors
+genfscon sysfs /devices/virtual/sec/hall_ic                                                                    u:object_r:sysfs_sensors_writable:s0
+genfscon sysfs /devices/virtual/sensors/ssp_sensor/hall_ic
+   u:object_r:sysfs_sensors_writable:s0

@@ -1,0 +1,6 @@
+allow hal_power_default pm_qos_device:chr_file rw_file_perms;
+
+allow hal_power_default sysfs_battery:dir search;
+allow hal_power_default sysfs_battery_writable:file rw_file_perms;
+allow hal_power_default { sysfs_touchscreen_writable sysfs_cpuidle_writable sysfs_gpu sysfs_mem_boost_writable }:file w_file_perms;
+allow init sysfs_battery:file { setattr };

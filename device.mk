@@ -274,5 +274,8 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
     
+# Legacy Gralloc (Gralloc 2.0/2.1 mapper)
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/samsung/a505f/a505f-vendor.mk)

@@ -18,6 +18,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_a505f.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_a505f-eng \
-    lineage_a505f-user \
-    lineage_a505f-userdebug
+    lineage_a505f-cp2a-eng \
+    lineage_a505f-cp2a-user \
+    lineage_a505f-cp2a-userdebug

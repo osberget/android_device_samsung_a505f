@@ -56,6 +56,7 @@ on boot
     chown system system /dev/dun2
     setprop sys.usb.ffs.aio_compat 1
     setprop sys.usb.configfs 2
+    setprop sys.usb.config adb
 
 # Used to disable USB when switching states
 on property:sys.usb.config=none

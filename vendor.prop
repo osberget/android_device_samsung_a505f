@@ -72,3 +72,8 @@ ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ## Wi-Fi
 wifi.direct.interface=p2p0
 ro.boot.wificountrycode=00
+
+## Fingerprint
+ro.vendor.fingerprint.type=udfps_optical
+ro.vendor.fingerprint.sensor_location=540|2118|115
+ro.vendor.fingerprint.request_touch_event=true

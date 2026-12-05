@@ -17,4 +17,6 @@
 -->
 <resources>
     <dimen name="rounded_corner_content_padding">19dp</dimen>
+    <!-- Microns/ums per pixel for 6.4" 1080x2340 (403 ppi): 25400 / 403 = 63.0 -->
+    <item name="pixel_pitch" format="float" type="dimen">63.0</item>
 </resources>

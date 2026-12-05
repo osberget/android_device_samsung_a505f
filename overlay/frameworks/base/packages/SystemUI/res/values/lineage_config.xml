@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Color of the UDFPS pressed view (EGISTEC ET713 uses green illumination) -->
+    <color name="config_udfpsColor">#ff00ff00</color>
+</resources>

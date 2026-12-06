@@ -54,15 +54,6 @@
             "ResetOnInit": true
         },
         {
-            "Name": "CDCpuset",
-            "Path": "/dev/cpuset/background/cpus",
-            "Values": [
-                "0-3",
-                "0-2"
-            ],
-            "ResetOnInit": true
-        },
-        {
             "Name": "LowPowerProximity",
             "Path": "/sys/class/sec/tsp/cmd",
             "Values": [
@@ -196,12 +187,6 @@
             "Node": "PowerHALMainState",
             "Duration": 0,
             "Value": "CAMERA_STREAMING_MID"
-        },
-        {
-            "PowerHint": "CAMERA_STREAMING_MID",
-            "Node": "CDCpuset",
-            "Duration": 0,
-            "Value": "0-3"
         },
         {
             "PowerHint": "CAMERA_SHOT",

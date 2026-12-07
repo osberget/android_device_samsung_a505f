@@ -277,6 +277,8 @@ on post-fs-data
 
     chmod 0755 /sys/kernel/debug/tracing
     restorecon /sys/kernel/debug/tracing/trace_marker
+    chmod 0755 /sys/kernel/tracing
+    restorecon /sys/kernel/tracing/trace_marker
 
 # MST/NFC Switch
     chown system system /dev/mst_ctrl
@@ -336,8 +338,12 @@ on boot
     setprop ro.radio.noril no
 
     # Set up kernel tracing, but disable it by default
+    chmod 0755 /sys/kernel/debug/tracing
+    chmod 0755 /sys/kernel/tracing
     chmod 0222 /sys/kernel/debug/tracing/trace_marker
     write /sys/kernel/debug/tracing/tracing_on 0
+    chmod 0222 /sys/kernel/tracing/trace_marker
+    write /sys/kernel/tracing/tracing_on 0
 
     # Permissions for NAD
     symlink /dev/block/platform/13520000.ufs/by-name/nad_refer /dev/block/NAD_REFER
@@ -807,3 +813,9 @@ on post-fs
 on property:sys.boot_completed=1 && property:ro.boot.fpsensor=gdx
     # stop fps_hal
     stop vendor.fps_hal
+
+on property:sys.boot_completed=1
+    chmod 0755 /sys/kernel/debug/tracing
+    chmod 0755 /sys/kernel/tracing
+    chmod 0222 /sys/kernel/debug/tracing/trace_marker
+    chmod 0222 /sys/kernel/tracing/trace_marker

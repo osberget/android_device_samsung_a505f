@@ -54,6 +54,17 @@
             "ResetOnInit": true
         },
         {
+            "Name": "GPUMinFreq",
+            "Path": "/sys/devices/platform/11500000.mali/dvfs_min_lock",
+            "Values": [
+                "764000",
+                "546000",
+                "0"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
             "Name": "LowPowerProximity",
             "Path": "/sys/class/sec/tsp/cmd",
             "Values": [
@@ -154,6 +165,12 @@
         },
         {
             "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 5000,
+            "Value": "764000"
+        },
+        {
+            "PowerHint": "LAUNCH",
             "Node": "KERNEL_APP_START_NOTIFY",
             "Duration": 5000,
             "Value": "1"
@@ -231,6 +248,12 @@
             "Value": "EXPENSIVE_RENDERING"
         },
         {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "764000"
+        },
+        {
             "PowerHint": "INTERACTIVE",
             "Node": "TouchscreenEnable",
             "Duration": 0,
@@ -265,6 +288,24 @@
             "Node": "DoubleTapToWakeEnable",
             "Duration": 0,
             "Value": "aot_enable,1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUMinFreq",
+            "Duration": 0,
+            "Value": "1456000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUPowerPolicy",
+            "Duration": 0,
+            "Value": "always_on"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "546000"
         }
     ]
 }

@@ -11,10 +11,13 @@
 #include <hardware/camera3.h>
 #include <hardware/camera_common.h>
 #include <log/log.h>
+#include <stdlib.h>
 #include <string.h>
+#include <system/camera_metadata.h>
 
 #include <memory>
 #include <mutex>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -58,6 +61,28 @@ struct WrappedCameraDevice {
 static void* g_stock_handle = nullptr;
 static camera_module_t* g_stock_module = nullptr;
 static std::once_flag g_load_once;
+static int g_stock_num_cameras = 0;
+static int g_total_cameras = 0;
+static int g_ultrawide_virtual_id = -1;
+static int g_ultrawide_stock_id = -1;
+
+static int map_virtual_to_stock_id(int camera_id) {
+    if (g_ultrawide_virtual_id >= 0 && camera_id == g_ultrawide_virtual_id) {
+        return g_ultrawide_stock_id;
+    }
+    return camera_id;
+}
+
+static std::string map_virtual_to_stock_id_str(const char* id) {
+    if (!id) return "";
+    char* end = nullptr;
+    long parsed = strtol(id, &end, 10);
+    if (end != id && *end == '\0' && g_ultrawide_virtual_id >= 0 &&
+        parsed == g_ultrawide_virtual_id) {
+        return std::to_string(g_ultrawide_stock_id);
+    }
+    return std::string(id);
+}
 
 static WrappedCameraDevice* to_wrapped(const struct camera3_device* dev) {
     return reinterpret_cast<WrappedCameraDevice*>(const_cast<struct camera3_device*>(dev));
@@ -238,8 +263,10 @@ static int wrapped_open(const struct hw_module_t* module, const char* id,
         return -ENODEV;
     }
 
+    std::string mapped_id = map_virtual_to_stock_id_str(id);
     hw_device_t* stock_hw_dev = nullptr;
-    int ret = g_stock_module->common.methods->open(&g_stock_module->common, id, &stock_hw_dev);
+    int ret = g_stock_module->common.methods->open(&g_stock_module->common, mapped_id.c_str(),
+                                                   &stock_hw_dev);
     if (ret != 0 || !stock_hw_dev) {
         return ret;
     }
@@ -270,11 +297,12 @@ static struct hw_module_methods_t g_module_methods = {
 };
 
 static int wrapped_get_number_of_cameras(void) {
-    return g_stock_module ? g_stock_module->get_number_of_cameras() : 0;
+    return g_stock_module ? g_total_cameras : 0;
 }
 
 static int wrapped_get_camera_info(int camera_id, struct camera_info* info) {
-    return g_stock_module ? g_stock_module->get_camera_info(camera_id, info) : -ENODEV;
+    if (!g_stock_module) return -ENODEV;
+    return g_stock_module->get_camera_info(map_virtual_to_stock_id(camera_id), info);
 }
 
 static int wrapped_set_callbacks(const camera_module_callbacks_t* callbacks) {
@@ -295,7 +323,8 @@ static int wrapped_open_legacy(const struct hw_module_t* /*module*/, const char*
 
 static int wrapped_set_torch_mode(const char* camera_id, bool enabled) {
     if (!g_stock_module || !g_stock_module->set_torch_mode) return -ENOSYS;
-    return g_stock_module->set_torch_mode(camera_id, enabled);
+    std::string mapped_id = map_virtual_to_stock_id_str(camera_id);
+    return g_stock_module->set_torch_mode(mapped_id.c_str(), enabled);
 }
 
 static int wrapped_init() {
@@ -312,7 +341,8 @@ static int wrapped_get_physical_camera_info(int physical_camera_id,
 static int wrapped_is_stream_combination_supported(int camera_id,
                                                    const camera_stream_combination_t* streams) {
     if (!g_stock_module || !g_stock_module->is_stream_combination_supported) return -ENOSYS;
-    return g_stock_module->is_stream_combination_supported(camera_id, streams);
+    return g_stock_module->is_stream_combination_supported(map_virtual_to_stock_id(camera_id),
+                                                           streams);
 }
 
 static void wrapped_notify_device_state_change(uint64_t newState) {
@@ -350,8 +380,29 @@ static void load_stock_hal() {
         if (!g_stock_module->notify_device_state_change) {
             HAL_MODULE_INFO_SYM.notify_device_state_change = nullptr;
         }
-        ALOGI("Loaded stock camera HAL %s (module_api_version=0x%x)", kStockHalPath,
-              HAL_MODULE_INFO_SYM.common.module_api_version);
+        g_stock_num_cameras = g_stock_module->get_number_of_cameras();
+        g_total_cameras = g_stock_num_cameras;
+        for (int cand_id : {50, 52}) {
+            struct camera_info info;
+            memset(&info, 0, sizeof(info));
+            if (g_stock_module->get_camera_info(cand_id, &info) == 0 &&
+                info.facing == CAMERA_FACING_BACK && info.static_camera_characteristics != nullptr) {
+                camera_metadata_ro_entry_t entry;
+                if (find_camera_metadata_ro_entry(info.static_camera_characteristics,
+                                                  ANDROID_SENSOR_INFO_PIXEL_ARRAY_SIZE,
+                                                  &entry) == 0 &&
+                    entry.count >= 2 &&
+                    static_cast<int64_t>(entry.data.i32[0]) * entry.data.i32[1] >= 3200 * 2400) {
+                    g_ultrawide_stock_id = cand_id;
+                    g_ultrawide_virtual_id = g_total_cameras++;
+                    ALOGI("Exposing ultrawide stock camera %d as virtual camera %d (%dx%d)",
+                          cand_id, g_ultrawide_virtual_id, entry.data.i32[0], entry.data.i32[1]);
+                    break;
+                }
+            }
+        }
+        ALOGI("Loaded stock camera HAL %s (module_api_version=0x%x, cameras=%d)", kStockHalPath,
+              HAL_MODULE_INFO_SYM.common.module_api_version, g_total_cameras);
     });
 }
 

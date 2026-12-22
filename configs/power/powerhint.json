@@ -95,6 +95,17 @@
             "ResetOnInit": false
         },
         {
+            "Name": "TopAppBoost",
+            "Path": "/dev/stune/top-app/schedtune.boost",
+            "Values": [
+                "20",
+                "10",
+                "0"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true
+        },
+        {
             "Name": "TouchscreenEnable",
             "Path": "/sys/class/sec/tsp/input/enabled",
             "Values": [
@@ -168,6 +179,12 @@
             "Node": "GPUMinFreq",
             "Duration": 5000,
             "Value": "764000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "TopAppBoost",
+            "Duration": 5000,
+            "Value": "20"
         },
         {
             "PowerHint": "LAUNCH",
@@ -306,6 +323,12 @@
             "Node": "GPUMinFreq",
             "Duration": 0,
             "Value": "546000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "TopAppBoost",
+            "Duration": 0,
+            "Value": "10"
         }
     ]
 }

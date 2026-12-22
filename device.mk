@@ -295,5 +295,10 @@ PRODUCT_COPY_FILES += \
 # Legacy Gralloc (Gralloc 2.0/2.1 mapper)
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
+# Cgroups / Task profiles (schedtune + blkio)
+PRODUCT_COPY_FILES += \
+    system/core/libprocessgroup/profiles/cgroups_29.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
+    system/core/libprocessgroup/profiles/task_profiles_29.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/samsung/a505f/a505f-vendor.mk)
